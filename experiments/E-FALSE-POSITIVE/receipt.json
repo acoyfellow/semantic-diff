@@ -1,0 +1,8 @@
+{
+  "experiment": "E-FALSE-POSITIVE",
+  "criterion": "zero false negatives on real volatile/compiler ids AND zero false positives on real meaningful ids",
+  "corpusSize": 22,
+  "falseNegatives": [],
+  "falsePositives": [],
+  "ok": true
+}

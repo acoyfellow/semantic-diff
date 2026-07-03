@@ -1,0 +1,49 @@
+{
+  "experiment": "E-CDP-GROUND-TRUTH",
+  "criterion": "CDP integration works end-to-end; every fixture matches its DOCUMENTED expectation (agree, or a recorded known-gap disagreement)",
+  "rows": [
+    {
+      "fixture": "aria-labelledby",
+      "pureAlgorithmName": "Email",
+      "pureAlgorithmSource": "aria-labelledby",
+      "realBrowserName": "Email",
+      "agree": true,
+      "expectedDisagreement": false,
+      "matchesExpectation": true,
+      "wholeTreeNodeCount": 7
+    },
+    {
+      "fixture": "native-label-for",
+      "pureAlgorithmName": "Max bandwidth",
+      "pureAlgorithmSource": "native-label",
+      "realBrowserName": "Max bandwidth",
+      "agree": true,
+      "expectedDisagreement": false,
+      "matchesExpectation": true,
+      "wholeTreeNodeCount": 3
+    },
+    {
+      "fixture": "KNOWN-GAP-generic-role-title-is-description-not-name",
+      "pureAlgorithmName": "What is Kumo?",
+      "pureAlgorithmSource": "title-attribute",
+      "realBrowserName": "",
+      "agree": false,
+      "expectedDisagreement": true,
+      "matchesExpectation": true,
+      "wholeTreeNodeCount": 3
+    },
+    {
+      "fixture": "KNOWN-GAP-title-vs-text-content-precedence",
+      "pureAlgorithmName": "ignored by real browsers",
+      "pureAlgorithmSource": "title-attribute",
+      "realBrowserName": "",
+      "agree": false,
+      "expectedDisagreement": true,
+      "matchesExpectation": true,
+      "wholeTreeNodeCount": 5
+    }
+  ],
+  "disagreementCount": 2,
+  "cdpIntegrationWorked": true,
+  "ok": true
+}

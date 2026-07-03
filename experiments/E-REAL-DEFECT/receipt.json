@@ -1,0 +1,34 @@
+{
+  "experiment": "E-REAL-DEFECT",
+  "criterion": "every real Kumo-session defect is MISSED by visual-diff A/B/C alone and CAUGHT by semantic-diff S/R",
+  "rows": [
+    {
+      "fixture": "dropdown",
+      "visualDiffAlone": "PASS (missed it)",
+      "semanticDiffExtended": "FAIL (caught the defect)",
+      "newCoverageProved": true,
+      "failingTiers": [
+        "S"
+      ]
+    },
+    {
+      "fixture": "checkbox",
+      "visualDiffAlone": "PASS (missed it)",
+      "semanticDiffExtended": "FAIL (caught the defect)",
+      "newCoverageProved": true,
+      "failingTiers": [
+        "R"
+      ]
+    },
+    {
+      "fixture": "dialog",
+      "visualDiffAlone": "PASS (missed it)",
+      "semanticDiffExtended": "FAIL (caught the defect)",
+      "newCoverageProved": true,
+      "failingTiers": [
+        "S"
+      ]
+    }
+  ],
+  "allProved": true
+}

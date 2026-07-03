@@ -1,0 +1,35 @@
+{
+  "experiment": "E-LEVERAGE-SCALE",
+  "criterion": "top-ranked bucket >90% of total edits (real signal, not noise) AND alignment completes under the committed ms ceiling",
+  "treeSize": {
+    "baseline": 630,
+    "candidate": 612
+  },
+  "totalEdits": 18,
+  "topBucket": {
+    "fingerprint": "delete:[svg|<button,path|<svg]",
+    "count": 9,
+    "nodesPerRun": 2,
+    "sample": {
+      "op": "delete",
+      "members": [
+        {
+          "tag": "svg",
+          "role": null,
+          "parentTag": "button"
+        },
+        {
+          "tag": "path",
+          "role": null,
+          "parentTag": "svg"
+        }
+      ]
+    }
+  },
+  "topBucketSharePct": 100,
+  "elapsedMs": 12.13,
+  "ceilingMs": 250,
+  "signalOk": true,
+  "speedOk": true,
+  "ok": true
+}

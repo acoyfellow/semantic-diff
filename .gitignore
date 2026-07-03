@@ -1,0 +1,9 @@
+node_modules/
+*.log
+.DS_Store
+
+# Generated proof / scratch output (receipts themselves ARE committed —
+# experiments/<name>/receipt.json is the proof artifact, not scratch)
+examples/out/
+.tmp/
+*.tmp

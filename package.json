@@ -1,0 +1,43 @@
+{
+  "name": "@acoyfellow/semantic-diff",
+  "version": "0.1.0",
+  "description": "Framework-agnostic accessibility/semantic cascade tiers (accessible name/description/state + id-reference-graph shape) extending @acoyfellow/visual-diff's 3-tier structure/style/pixel cascade to a fail-closed 5-tier verdict.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "proof": "node examples/self-proof.mjs",
+    "experiments": "node experiments/run-all.mjs"
+  },
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "semantic-diff",
+    "visual-diff",
+    "reftest",
+    "accname",
+    "aria",
+    "testing",
+    "fail-closed"
+  ],
+  "author": "acoyfellow",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/acoyfellow/semantic-diff.git"
+  },
+  "dependencies": {
+    "@acoyfellow/visual-diff": "github:acoyfellow/visual-diff"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

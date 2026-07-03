@@ -1,0 +1,62 @@
+{
+  "experiment": "E-ADVERSARIAL",
+  "criterion": "every adversarial case resolves to its documented correct OVERALL verdict; known diagnostic-precision gaps are recorded, not hidden",
+  "cases": [
+    {
+      "name": "A1-legit-name-source-drift-must-not-hard-fail",
+      "expect": "pass-with-warning",
+      "got": "pass-with-warning",
+      "ok": true
+    },
+    {
+      "name": "A2-case-sensitive-name-diff-must-be-caught-not-fuzzy-matched",
+      "expect": "fail",
+      "got": "fail",
+      "ok": true
+    },
+    {
+      "name": "A3-decoy-id-string-collision-must-not-false-pass",
+      "expect": "fail",
+      "got": "fail",
+      "ok": true
+    },
+    {
+      "name": "A4-lookalike-id-must-not-be-over-suppressed",
+      "expect": "kept",
+      "got": "kept",
+      "ok": true
+    },
+    {
+      "name": "A5-KNOWN-TRADEOFF-adjacent-distinct-bugs-merge-into-one-run",
+      "expect": "merges into 1 run (documented tradeoff of adjacency clustering, not a silent defect)",
+      "got": "1 run(s)",
+      "ok": true,
+      "honestNote": "two ADJACENT distinct single-node bugs are indistinguishable from one 2-node subtree bug using signature-only clustering; both real defects are still 100% caught in the overall verdict, only the bucket COUNT (1 fix needed, vs the true 2) is imprecise -- see docs/explanation/limitations.md"
+    },
+    {
+      "name": "A6-KNOWN-LIMITATION-same-signature-insertion-misattributes-which-element-changed",
+      "expect": "fail (verdict correct; delta attribution may misidentify which sibling)",
+      "got": "fail",
+      "ok": true,
+      "honestNote": "delta reported an accessible-name mismatch (B vs EXTRA-INSERTED) instead of correctly identifying EXTRA-INSERTED as a pure insertion -- see docs/explanation/limitations.md",
+      "rawDeltas": [
+        {
+          "kind": "accessible-name",
+          "tag": "button",
+          "role": "button",
+          "baseline": "B",
+          "candidate": "EXTRA-INSERTED"
+        },
+        {
+          "kind": "accessible-state",
+          "tag": "button",
+          "role": "button",
+          "attr": "aria-expanded",
+          "baseline": "false",
+          "candidate": "true"
+        }
+      ]
+    }
+  ],
+  "allOk": true
+}
