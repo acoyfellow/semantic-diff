@@ -61,7 +61,7 @@ return:
 ```
 
 Add at least one anchor per new tier so a regression in S or R fails your own
-sanity check, not just silently ships:
+sanity check before it ships:
 
 ```js
 { name: 'aria-expanded-regression', expect: 'broken', baseline: goldenBtn, candidate: brokenBtn }

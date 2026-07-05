@@ -48,8 +48,8 @@ whether the LINK exists at all.
 `diffReferenceGraph` compares edges by **SHAPE**: `(from-node-signature,
 reference-attribute, to-node-signature)`, where a signature is
 `tag|role#occurrence-index` in document order — never the literal id string.
-Two trees with completely different id values but the SAME label→control link
-topology will PASS.
+Two trees with completely different id values but the same label-to-control
+link topology will pass.
 
 ## What counts as a real defect
 

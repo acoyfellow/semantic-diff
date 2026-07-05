@@ -1,34 +1,30 @@
 # Known limitations
 
-Every item below was found by this repo's own hardening experiments
-(`experiments/E-*`), not invented after the fact — each has a reproducible
-receipt. Recording them here, honestly, is itself part of the "receipts, not
-vibes" discipline this library follows: a tool that hides its own edge cases
-is exactly the kind of false confidence it exists to prevent elsewhere.
+Each item below was found by this repo's hardening experiments
+(`experiments/E-*`) and has a reproducible receipt.
 
 ## `axname.js` role-awareness {#axname-role-awareness}
 
 **Found by:** `experiments/E-CDP-GROUND-TRUTH` (comparing the pure algorithm
 against a real Chromium's `Accessibility.getPartialAXTree`).
 
-`accessibleName()`'s precedence order (labelledby → aria-label → native-label
-→ text-content-for-button/a → title) is correct for elements whose role
-participates in name-from-content/title (form controls, buttons, links,
-headings). For a plain `role=generic` container (an ordinary `<div>` with no
-special role), a real browser computes `title` — and even the element's own
-text content — as the accessible **description**, not the name, leaving the
-computed name empty. `axname.js` does not yet have a role-aware table
-distinguishing these cases; it currently applies one global precedence order
-to every tag.
+`accessibleName()` applies one precedence order to every tag: labelledby,
+then aria-label, then native-label, then text-content for buttons and links,
+then title. That order is correct for elements whose role participates in
+name-from-content or name-from-title: form controls, buttons, links, headings.
+For a plain `role=generic` container (an ordinary `<div>` with no special
+role), a real browser computes `title`, and the element's own text content, as
+the accessible description rather than the name, leaving the computed name
+empty. `axname.js` has no role-aware table to distinguish these cases.
 
 **Impact:** low for the tool's primary use case (comparing two renders of
 KNOWN interactive/labeled elements — buttons, inputs, labeled controls), where
 the precedence order is verified correct. It is a real gap for a caller who
 also wants correct name computation on plain presentational containers.
 
-**Tracked fix:** add a `role → does this role support title-as-name`
-lookup table, sourced from the real accname spec's per-role behavior, verified
-against more `E-CDP-GROUND-TRUTH` fixtures before merging.
+**Tracked fix:** add a per-role lookup for whether a role supports
+title-as-name, sourced from the accname spec, verified against more
+`E-CDP-GROUND-TRUTH` fixtures before merging.
 
 ## Leverage-ranking adjacency tradeoff {#leverage-ranking}
 

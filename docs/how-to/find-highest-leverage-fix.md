@@ -41,9 +41,9 @@ disappears in your next diff run.
 
 - **Adjacent distinct bugs can merge.** If two genuinely unrelated single-node
   defects happen to sit next to each other in document order with nothing
-  matched between them, they bucket as one run. The OVERALL pass/fail verdict
-  is never affected by this — both real defects are still caught — but the
-  bucket count can undercount how many distinct fixes are really needed. See
+  matched between them, they bucket as one run. This never affects the overall
+  pass/fail verdict, because both defects are still caught by the edit script,
+  but the bucket count can undercount how many distinct fixes are needed. See
   [Explanation: leverage-ranking tradeoffs](../explanation/limitations.md#leverage-ranking).
 - **Repeated same-signature siblings can misattribute WHICH one changed** when
   an insertion lands among several elements sharing a signature. The verdict

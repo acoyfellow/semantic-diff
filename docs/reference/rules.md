@@ -5,11 +5,11 @@
 - `.add(kind, test, reason)` — register a normalization rule. `test(value,
   context)` returns `true` if the value should be suppressed from the
   pass/fail verdict.
-- `.check(value, context?)` → `{ suppressed: boolean, rule: Object|null }`
-- `.partition(deltas, valueOf)` → `{ kept: Array, suppressed: Array<{ delta,
-  kind, reason }> }` — splits raw deltas into real (kept) vs normalized
-  (suppressed), with the exact rule and human-readable reason attached to
-  every suppression. **Nothing is ever dropped without a recorded reason.**
+- `.check(value, context?)` returns `{ suppressed: boolean, rule: Object|null }`.
+- `.partition(deltas, valueOf)` returns `{ kept: Array, suppressed: Array<{ delta,
+  kind, reason }> }`. It splits raw deltas into kept (real) and suppressed
+  (normalized), attaching the rule and its reason to every suppression. Nothing
+  is dropped without a recorded reason.
 
 ## `isVolatileReactId(value)`
 

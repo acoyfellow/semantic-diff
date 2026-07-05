@@ -30,7 +30,7 @@ elements. See `docs/reference/semantic.md`.
 
 ## Tier R: id-reference graph shape {#id-comparison}
 
-A label→control relationship is expressed via an id + a reference attribute.
+A label-to-control relationship is expressed via an id plus a reference attribute.
 The literal id value is architecturally incomparable across independently
 rendered trees (one side's id generator is non-deterministic per render, the
 other is a compile-time hash) — so Tier R compares the graph's SHAPE
