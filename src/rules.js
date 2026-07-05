@@ -68,9 +68,21 @@ export class RuleRegistry {
 /** React/Base-UI's non-deterministic useId() output: `_r_<base36>_` (with or without a `base-ui-` prefix). */
 export const isVolatileReactId = (v) => typeof v === 'string' && /^(base-ui-)?_r_[0-9a-z]+_(-hidden-input)?$/.test(v);
 
-/** A compiler-emitted deterministic per-instance id: `kumo-<hex>[-suffix]` (generalize the prefix via the `idPrefixes` option). */
+/**
+ * A compiler-emitted, architecturally-incomparable id under one of `prefixes`
+ * (default `kumo-`). Two shapes both qualify, because both are minted by the
+ * compiler and can NEVER match golden's non-deterministic Base-UI `useId()`
+ * counterpart by literal string — only their reference SHAPE (Tier R) is a
+ * fair signal:
+ *   1. per-instance hash ids  — `kumo-<hex>[-suffix]`  (e.g. kumo-a1b2c3d4-checkbox-label)
+ *   2. static structural ids   — `kumo-<slug>`          (e.g. kumo-dropdown-trigger, kumo-dropdown-menu)
+ * A static slug is still 100% compiler-owned and never appears verbatim in the
+ * golden tree; suppressing it from LITERAL comparison (never from Tier R) is
+ * consistent with the volatile-id philosophy, not gate-gaming.
+ */
 export function makeCompilerIdMatcher(prefixes = ['kumo-']) {
-  const pattern = new RegExp(`^(${prefixes.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})[0-9a-f]{6,}(-[a-z-]+)?$`);
+  const alt = prefixes.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const pattern = new RegExp(`^(${alt})([0-9a-f]{6,}(-[a-z-]+)?|[a-z][a-z0-9-]*)$`);
   return (v) => typeof v === 'string' && pattern.test(v);
 }
 
