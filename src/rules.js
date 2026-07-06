@@ -65,8 +65,17 @@ export class RuleRegistry {
 
 // --- Built-in rules, ported from this project's hand-derived, field-proven logic ---
 
-/** React/Base-UI's non-deterministic useId() output: `_r_<base36>_` (with or without a `base-ui-` prefix). */
-export const isVolatileReactId = (v) => typeof v === 'string' && /^(base-ui-)?_r_[0-9a-z]+_(-hidden-input)?$/.test(v);
+/**
+ * A framework's non-deterministic per-render id, from any of the three
+ * generators observed in this project. All are minted fresh per render and can
+ * never match a counterpart tree's literal id string; only reference SHAPE
+ * (Tier R) is a fair signal:
+ *   - React / Base-UI useId(): `_r_<base36>_` (optionally `base-ui-` prefixed).
+ *   - Svelte 5 $props.id(): `c<digits>` (e.g. c1), optionally with a
+ *     compiler-appended structural suffix (`c1-legend`, `c1-item-0`).
+ */
+export const isVolatileReactId = (v) => typeof v === 'string'
+  && (/^(base-ui-)?_r_[0-9a-z]+_(-hidden-input)?$/.test(v) || /^c[0-9]+(-[a-z0-9-]+)?$/.test(v));
 
 /**
  * A compiler-emitted, architecturally-incomparable id under one of `prefixes`
