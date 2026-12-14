@@ -31,7 +31,7 @@ that check. Every gap found while building it is recorded in
 ## Install
 
 ```sh
-npm install @acoyfellow/semantic-diff
+npm install github:acoyfellow/semantic-diff
 # Tier X (real-browser accessibility tree) and the examples need a pinned Chromium:
 npx playwright install chromium
 ```
